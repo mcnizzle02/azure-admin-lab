@@ -1,5 +1,14 @@
 # Week 1 - Identity Foundation
 
+## Business Scenario
+
+Contoso Design Group required a foundational identity structure before Azure resources could be deployed.
+
+To support least-privilege administration, users were organized into department-based security groups rather than assigning permissions directly to individual users.
+
+This approach simplifies management, improves scalability, and aligns with Azure RBAC best practices.
+
+
 ## Objectives
 
 - Create test users
