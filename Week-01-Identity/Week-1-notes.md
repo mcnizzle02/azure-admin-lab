@@ -29,6 +29,24 @@ This approach simplifies management, improves scalability, and aligns with Azure
 - LAB-Finance-Team
 - LAB-Azure-VM-Admins
 
+## RBAC Configuration
+
+LAB-IT-Team
+- Contributor
+
+LAB-HR-Team
+- Reader
+
+LAB-Finance-Team
+- Reader
+
+Scope:
+- Subscription Level
+
+## Why Groups Were Used
+
+Permissions were assigned to groups rather than directly to users. this allow permissions to be managed centrally through group membership and supports organizational growth without requiring individual access assignments. 
+
 ## Key Concepts Learned
 
 ### Authentication
