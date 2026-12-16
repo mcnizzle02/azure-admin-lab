@@ -1,20 +1,43 @@
-## Business Scenario
+# Week 3 - Azure Networking
 
-Contoso Design Group needs a secure Azure network to support its future cloud infrastructure.
-The company plans to deploy:
-- Linux and Windows servers
-- Web applications
-- Management systems
-- Internal company services
+## Project
+Contoso Design Group Azure Administrator Lab
 
-## Our Network Design
+## Objective
+Design and implement a virtual network to support
+Contoso's cloud infrastructure.
 
-| Component         | Name                | Address Range     |
-|-------------------|---------------------|-------------------|
-| Virtual Network   | VNET-CONTOSO-01     | 10.0.0.0/16       |
-| Management Subnet | SNET-Management     | 10.0.1.0/24       |
-| Server Subnet     | SNET-Servers        | 10.0.2.0/24       |
-| Web Subnet        | SNET-Web            | 10.0.3.0/24       |
+## Azure Resources
 
+Subscription: Contoso Design Group
 
+Resource Group: RG-Contoso-Networking
 
+Virtual Network: VNET-CONTOSO-01
+
+Region: East US
+
+Address Space: 10.0.0.0/16
+
+## Subnet Configuration
+
+Management Subnet:
+- Name: SNET-Management
+- Address: 10.0.1.0/24
+
+## Business Justification
+
+Contoso Design Group requires a private network
+for its Azure infrastructure.
+
+Subnets will be used to organize resources by
+function and support future network security
+policies.
+
+## Skills Practiced
+
+- Azure Virtual Network creation
+- IP address planning
+- CIDR notation
+- Subnet configuration
+- Azure resource organization
