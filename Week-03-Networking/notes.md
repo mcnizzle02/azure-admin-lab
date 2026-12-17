@@ -19,6 +19,15 @@ Region: East US
 
 Address Space: 10.0.0.0/16
 
+## Business Justification
+
+Contoso Design Group requires a private network
+for its Azure infrastructure.
+
+Subnets will be used to organize resources by
+function and support future network security
+policies.
+
 ## Subnet Configuration
 
 Created three subnets within VNET-CONTOSO-01.
@@ -45,14 +54,29 @@ I created three seperate network security groups
 
 Each of these NSG's are associated with a separate subnet in order to enforce distince policies for each subnet, ensuring compliance without affecting other parts of the network. 
 
-## Business Justification
+## Custom NSG Security Rule
 
-Contoso Design Group requires a private network
-for its Azure infrastructure.
+Rule Name: Deny-Web-to-Management
 
-Subnets will be used to organize resources by
-function and support future network security
-policies.
+NSG: NSG-Web
+
+Direction: Outbound
+
+Source: 10.0.3.0/24
+
+Destination: 10.0.1.0/24
+
+Protocol: Any
+
+Action: Deny
+
+Priority: 100
+
+### Business Justification
+
+Prevent web infrastruction from initiating network connections to management systems.
+
+This helps reduce potential lateral movement if a web-facing system becomes compromised.
 
 ## Skills Practiced
 
