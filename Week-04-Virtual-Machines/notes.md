@@ -114,7 +114,99 @@ Production consideration:
 Use an explicit, controlled outbound connectivity
 method rather than relying on default outbound access.
 
+## Linux Package Update Management
 
+Commands practiced:
+- apt-get update
+- apt list --upgradable
+- apt-get -s upgrade
+
+Purpose:
+Refresh repository information, identify available
+updates, and simulate installation before making changes.
+
+Security objective:
+Maintain system security through controlled patching.
+
+Status:
+Upgrade simulation completed.
+Actual package upgrades pending review.
+
+## Post-Upgrade Verification
+
+VM: VM-DEV-LINUX01
+
+Results:
+- No reboot-required flag detected
+- Zero failed systemd units reported
+- No system reboot performed
+
+Conclusion:
+Post-upgrade checks did not identify
+an immediate reboot requirement.
+
+## Exercise 4: Linux Service Management
+
+VM: VM-DEV-LINUX01
+
+Objective:
+Learn how to manage Linux services using systemctl.
+
+Commands:
+- systemctl status ssh
+- systemctl is-active ssh
+- systemctl is-enabled ssh
+
+Key Concepts:
+- Active describes the current service state.
+- Enabled describes automatic startup configuration.
+- A service can be enabled but not currently running.
+
+Results:
+Enable succeeded: 
+[stdout]
+○ ssh.service - OpenBSD Secure Shell server
+     Loaded: loaded (/usr/lib/systemd/system/ssh.service; disabled; preset: enabled)
+     Active: inactive (dead)
+TriggeredBy: ● ssh.socket
+       Docs: man:sshd(8)
+             man:sshd_config(5)
+inactive
+disabled
+
+[stderr]
+
+## Automatic Service Startup Verification
+
+Service: contoso-lab.service
+
+Before reboot:
+- Active state: inactive
+- Startup configuration: enabled
+
+After reboot:
+- Expected active state: active
+- Expected startup configuration: enabled
+
+Results:
+
+Enable succeeded: 
+[stdout]
+active
+enabled
+● contoso-lab.service - Contoso Linux Service Management Lab
+     Loaded: loaded (/etc/systemd/system/contoso-lab.service; enabled; preset: enabled)
+     Active: active (running) since Mon 2026-12-21 01:32:11 UTC; 1min 5s ago
+   Main PID: 678 (sleep)
+      Tasks: 1 (limit: 3853)
+     Memory: 240.0K (peak: 1.2M)
+        CPU: 7ms
+     CGroup: /system.slice/contoso-lab.service
+             └─678 /usr/bin/sleep infinity
+
+Objective:
+Verify that systemd starts enabled services
+automatically during Linux boot.
 
 ## Lessons Learned
 - VM-family vCPU quotas are subscription- and region-specific.
