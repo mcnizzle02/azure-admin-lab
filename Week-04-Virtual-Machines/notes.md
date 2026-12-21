@@ -208,6 +208,70 @@ Objective:
 Verify that systemd starts enabled services
 automatically during Linux boot.
 
+## Linux Service Log Troubleshooting
+
+Service: contoso-lab.service
+
+Commands practiced:
+- journalctl -u contoso-lab -b -n 20
+- systemctl status contoso-lab
+- journalctl -p err -b -n 20
+
+Objective:
+Learn how to inspect systemd service logs
+and identify potential service failures.
+
+Results:
+● contoso-lab.service - Contoso Linux Service Management Lab
+     Loaded: loaded (/etc/systemd/system/contoso-lab.service; enabled; preset: enabled)
+     Active: active (running) since Mon 2026-12-21 20:36:30 UTC; 6min ago
+   Main PID: 679 (sleep)
+      Tasks: 1 (limit: 3853)
+     Memory: 232.0K (peak: 1.5M)
+        CPU: 10ms
+     CGroup: /system.slice/contoso-lab.service
+             └─679 /usr/bin/sleep infinity
+
+Dec 21 20:36:30 VM-DEV-LINUX01 systemd[1]: Started contoso-lab.service - Contoso Linux Service Management Lab.
+
+## Service Configuration Troubleshooting
+
+Issue:
+Systemd reported "Missing '='" warnings
+for contoso-lab.service.
+
+Root Cause:
+Shell commands and an EOF marker were
+accidentally included in the systemd unit file.
+
+Resolution:
+Removed the invalid lines using sed.
+Reloaded systemd configuration.
+Validated the unit with systemd-analyze verify.
+
+Lesson Learned:
+A service can be running successfully while
+its configuration contains warnings.
+Always inspect logs and validate configuration.
+
+## Exercise 5: VM Power State Management
+
+VM: VM-DEV-LINUX01
+
+Objective:
+Understand Azure VM power states and billing.
+
+Actions:
+- Stopped VM from Azure Portal
+- Verified Stopped (deallocated) state
+
+Key Learning:
+Deallocation stops compute charges.
+Managed disk charges continue while storage exists.
+
+Cost Management:
+Deallocate lab VMs when not actively in use.
+
 ## Lessons Learned
 - VM-family vCPU quotas are subscription- and region-specific.
 - VM deployment validation can fail even when configuration settings are valid.
