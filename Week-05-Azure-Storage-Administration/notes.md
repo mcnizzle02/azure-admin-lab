@@ -23,3 +23,74 @@ Storage Account: stcontosodevlab01
 Purpose:
 Protect stored data and secure connections
 without additional key management complexity.
+
+## Exercise 3: Private Blob Container
+
+Storage Account: stcontosodevlab01
+Container: project-documents
+
+Configuration:
+- Anonymous access: Disabled
+- Storage account key access: Disabled
+- Microsoft Entra authorization: Enabled
+
+Purpose:
+Store Contoso project documents securely
+using identity-based access controls.
+
+## Exercise 3E: Blob Upload
+
+Storage Account: stcontosodevlab01
+Container: project-documents
+Blob: contoso-storage-test.txt
+
+Actions:
+- Created a sample text document
+- Uploaded it as a block blob
+- Verified the blob appeared in the container
+- Reviewed blob properties
+
+Security:
+- Private container
+- Microsoft Entra authorization
+- Storage Blob Data Contributor
+- Selected-network firewall
+
+## Exercise 3F: Blob Soft Delete and Recovery
+
+Storage Account: stcontosodevlab01
+Container: project-documents
+Blob: contoso-storage-test.txt
+
+Protection:
+- Blob soft delete enabled
+- Retention period: 7 days
+
+Actions:
+- Deleted a test blob
+- Located the soft-deleted blob
+- Restored it using Undelete
+- Verified the file was accessible again
+
+Lesson:
+Soft delete provides a recovery window for
+accidentally deleted blob data.
+
+## Role Assignments
+
+Role given was Storage Blob Data Contributor. This was done for least privilege and that matters because when deciding which access someone should have you have to determine what job needs to be done first
+Then provide that person with just the amount of permissions needed to complete their job. 
+
+## Exercise 4B: Container-Level RBAC
+
+Storage Account: stcontosodevlab01
+Container: project-documents
+Test Identity: LAB-hruser01
+
+Role: Storage Blob Data Reader
+Scope: project-documents container
+
+Purpose:
+Allow the project reviewer to read and
+download blobs without modification rights.
+
