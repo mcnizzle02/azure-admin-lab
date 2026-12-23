@@ -94,3 +94,36 @@ Purpose:
 Allow the project reviewer to read and
 download blobs without modification rights.
 
+## Exercise 5: Storage Lifecycle Management
+
+Storage Account: stcontosodevlab01
+Rule: move-project-documents-to-cool
+
+Configuration:
+- Scope: project-documents container
+- Blob type: Block blobs
+- Condition: Last modified > 30 days
+- Action: Move to Cool storage
+- Automatic deletion: Disabled
+
+Purpose:
+Automatically transition older project documents
+to a lower-cost storage tier.
+
+## Exercise 6: Storage Cost Monitoring
+
+Storage Account: stcontosodevlab01
+
+Cost Review:
+- Total subscription cost: [actual value]
+- Storage cost: [actual value]
+- Budget threshold: $40/month
+
+Metrics Reviewed:
+- Used capacity
+- Transactions
+- Availability
+
+Objective:
+Monitor storage consumption and identify
+potential opportunities to optimize costs.
