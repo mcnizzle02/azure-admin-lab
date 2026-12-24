@@ -88,7 +88,6 @@ StorageBlobLogs
 Created an alert to notify me if a certain percentage of the storage becomes unavailable. 
 
 | Alert Settings |
-| --- | --- |
 | Setting | Proposed value |
 | Signal | Availability |
 | Threshold type | Static |
