@@ -127,3 +127,30 @@ Metrics Reviewed:
 Objective:
 Monitor storage consumption and identify
 potential opportunities to optimize costs.
+
+## Week 5 Cost Review
+
+Period: December 2026
+Storage-filtered actual cost: $0.24
+Monthly budget: $40.00
+Unfiltered subscription cost: Pending verification
+
+Note:
+Storage costs were reviewed separately from
+the total subscription cost.
+
+## Final Week 5 Cost Review
+
+Period: December 2026
+Subscription: contoso-design-group
+
+Actual total cost: $0.34
+Storage: $0.24
+Virtual Machines: $0.10
+Bandwidth: Less than $0.01
+
+Monthly budget alert: $40.00
+
+Conclusion:
+Azure lab spending remains well below
+the preferred $40 total project budget.
