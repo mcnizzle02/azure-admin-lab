@@ -97,3 +97,57 @@ Created an alert to notify me if a certain percentage of the storage becomes una
 | Evaluation frequency | 5 minutes |
 | Lookback period | 15 minutes |
 
+## Azure Monitor Alert Testing
+
+Alert Rule: alert-contoso-storage-availability
+Action Group: ag-contoso-storage-alerts
+
+Condition:
+- Availability below 99%
+- Average aggregation
+- 5-minute evaluation
+- 15-minute lookback
+
+Test Results:
+- Action group email test: Successful
+- Notification received: Yes
+- Metric threshold triggering: Not tested
+- Final alert state: Disabled
+
+Estimated alert condition cost: $0.10/month
+
+## Week 6 Monitoring Cost Review
+
+Subscription: contoso-design-group
+
+Previous observed cost: $0.34
+Current actual cost: $0.50
+
+Log Analytics:
+- Workspace: law-contoso-dev-01
+- Retention: 30 days
+- Daily cap: None
+- Data ingestion: 0.00GB
+
+Alert:
+- Rule: alert-contoso-storage-availability
+- Status: Disabled
+
+Diagnostic logging:
+- Setting: diag-contoso-blob-01
+- Status: Enabled
+
+## Week 6 Final Cost Review
+
+Actual subscription cost: $0.50
+Previous observed cost: $0.34
+Increase: $0.16
+
+Log Analytics reported ingestion: 0.00 GB
+Workspace: law-contoso-dev-01
+Retention: 30 days
+
+Availability alert: Disabled
+Action group email test: Successful
+Blob diagnostic setting: Deleted
+
